@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitaSip — Good Juice. Good Life.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#3FA34D; --green-dk:#1E7A32; --green-pale:#E7F5E2;
+    --gold:#F5A623; --gold-dk:#E08600; --gold-pale:#FFF3DC;
+    --blue:#29B6D8; --blue-dk:#0E93B5; --blue-pale:#DFF6FA;
+    --pink:#D81B60; --pink-dk:#9C1153; --pink-pale:#FCE4EC;
+    --plum:#7A1245; --plum-dk:#590C33;
+    --ink:#1E2321; --ink-soft:#5B6560;
+    --white:#FFFFFF; --cream:#FFFDF8;
+    --line:#ECEDE6;
+    --grad-hero: linear-gradient(125deg, #FFFCE0 0%, #F7F7B8 18%, #EAF3A0 36%, #D5EC9E 54%, #BFE29C 74%, #A8D89A 100%);
+    --grad-brand: linear-gradient(100deg, var(--green) 0%, var(--gold) 50%, var(--pink) 100%);
+    --grad-band: linear-gradient(100deg, #2E8B4F 0%, #1FA07E 30%, #14A6A6 50%, #C2186B 78%, #8E1150 100%);
+    --shadow: 0 24px 60px -22px rgba(30,35,33,0.22);
+    --shadow-sm: 0 10px 26px -12px rgba(30,35,33,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ font-family:'Inter', sans-serif; background:var(--cream); color:var(--ink); -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  h1,h2,h3,.disp{ font-family:'Poppins', sans-serif; }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1280px; margin:0 auto; padding:0 48px;}
+  .eyebrow{ font-size:12.5px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--pink); display:flex; align-items:center; gap:8px; }
+  .eyebrow .leaf{ width:14px; height:14px; }
+
+  .btn{ display:inline-flex; align-items:center; gap:8px; padding:15px 28px; border-radius:999px; font-weight:600; font-size:14.5px; border:1.5px solid transparent; cursor:pointer; transition:all .3s ease; white-space:nowrap; font-family:'Inter'; }
+  .btn-primary{ background:var(--plum); color:#fff; box-shadow:0 10px 24px -10px rgba(122,18,69,0.55); }
+  .btn-primary:hover{ background:var(--plum-dk); transform:translateY(-2px); }
+  .btn-outline{ border-color:var(--ink); color:var(--ink); background:#fff; }
+  .btn-outline:hover{ border-color:var(--plum); color:var(--plum); }
+  .btn-gold{ background:var(--gold); color:#3A2400; box-shadow:0 10px 24px -10px rgba(245,166,35,0.6); }
+  .btn-gold:hover{ background:var(--gold-dk); color:#fff; transform:translateY(-2px); }
+  .btn svg{width:15px; height:15px;}
+
+  /* ===== NAV ===== */
+  header{ position:sticky; top:0; z-index:100; background:rgba(255,255,255,0.28); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); border-bottom:none; transition:background .3s ease; }
+  .top-shell{ background:var(--grad-hero); }
+  nav{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; }
+  .logo{ display:flex; align-items:center; gap:9px; }
+  .logo-mark{ width:36px; height:36px; }
+  .logo-text{ font-family:'Poppins'; font-size:21px; font-weight:700; color:var(--green-dk); }
+  .logo-sub{ display:block; font-family:'Inter'; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); margin-top:1px; font-weight:600; }
+  .nav-links{ display:flex; gap:34px; }
+  .nav-links a{ font-size:14px; font-weight:600; color:var(--ink-soft); position:relative; padding:4px 0; transition:color .25s; }
+  .nav-links a:hover, .nav-links a.active{ color:var(--ink); }
+  .nav-links a.active::after{ content:''; position:absolute; left:0; right:0; bottom:-4px; height:2.5px; border-radius:2px; background:var(--pink); }
+  .nav-right{ display:flex; align-items:center; gap:24px; }
+  .icon-btn{ position:relative; width:20px; height:20px; color:var(--ink); }
+  .cart-dot{ position:absolute; top:-7px; right:-8px; width:16px; height:16px; border-radius:50%; background:var(--pink); color:#fff; font-size:9.5px; display:flex; align-items:center; justify-content:center; font-weight:700; }
+  .burger{ display:none; }
+
+  /* ===== HERO ===== */
+  .hero{ position:relative; padding:64px 0 0; }
+  .hero-grid{ display:grid; grid-template-columns:0.95fr 1.15fr; gap:30px; align-items:center; position:relative; padding-bottom:40px; }
+  .hero h1{ font-size:clamp(44px, 5.2vw, 68px); font-weight:800; line-height:1.06; letter-spacing:-0.01em; margin:18px 0 22px; }
+  .hero h1 .l1{ color:var(--green-dk); display:block; }
+  .hero h1 .l2{ color:var(--pink-dk); display:block; }
+  .hero p.lede{ font-size:16.5px; line-height:1.75; color:var(--ink-soft); max-width:400px; margin-bottom:32px; }
+  .hero-cta{ display:flex; gap:14px; margin-bottom:36px; }
+  .hero-note{ display:flex; align-items:center; gap:12px; font-size:13px; color:var(--ink-soft); font-weight:500; }
+  .hero-note .stars{ color:var(--gold-dk); letter-spacing:1px; }
+
+  /* ===== SCROLL INDICATOR ===== */
+  .scroll-indicator{
+    position:absolute; left:50%; bottom:14px; transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+    color:var(--ink-soft); font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600;
+    opacity:0.8; z-index:4; pointer-events:none;
+  }
+  .scroll-mouse{ width:24px; height:38px; border:2px solid var(--ink); border-radius:14px; position:relative; }
+  .scroll-mouse::before{
+    content:''; position:absolute; top:6px; left:50%; width:4px; height:8px; margin-left:-2px;
+    background:var(--ink); border-radius:2px; animation:scrollDot 1.7s ease-in-out infinite;
+  }
+  @keyframes scrollDot{
+    0%{ opacity:1; transform:translateY(0); }
+    65%{ opacity:0; transform:translateY(14px); }
+    100%{ opacity:0; transform:translateY(0); }
+  }
+  .scroll-chevron{ animation:chevronFloat 1.7s ease-in-out infinite; }
+  @keyframes chevronFloat{ 0%,100%{ transform:translateY(0); opacity:0.5; } 50%{ transform:translateY(4px); opacity:1; } }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .7s cubic-bezier(.22,.61,.36,1), transform .7s cubic-bezier(.22,.61,.36,1); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-stagger.in > *{ opacity:1; transform:translateY(0); }
+  .reveal-stagger > *{ opacity:0; transform:translateY(24px); transition:opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1); }
+  .reveal-stagger.in > *:nth-child(1){ transition-delay:.05s; }
+  .reveal-stagger.in > *:nth-child(2){ transition-delay:.15s; }
+  .reveal-stagger.in > *:nth-child(3){ transition-delay:.25s; }
+  .reveal-stagger.in > *:nth-child(4){ transition-delay:.35s; }
+  @media (prefers-reduced-motion: reduce){
+    .reveal, .reveal-stagger > *{ opacity:1; transform:none; transition:none; }
+    .scroll-mouse::before, .scroll-chevron{ animation:none; }
+  }
+
+  .hero-art{ position:relative; height:540px; display:flex; align-items:flex-end; justify-content:center; }
+  .badge-circle{
+    position:absolute; top:0; right:6px; width:112px; height:112px; border-radius:50%;
+    background:#fff; border:1.5px solid var(--blue-pale); color:var(--ink); display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; font-size:9px; letter-spacing:0.04em; line-height:1.5; padding:8px; font-weight:600;
+    box-shadow:var(--shadow-sm); z-index:5;
+  }
+  .badge-circle .leafmark{ width:16px; height:16px; margin-bottom:2px; }
+  .badge-circle strong{ font-family:'Poppins'; font-size:15px; font-weight:700; color:var(--green-dk); display:block; }
+  .bottles{ display:flex; align-items:flex-end; position:relative; z-index:2; }
+  .bottles > div{ position:relative; margin:0 12px; }
+  .bottles .fruit{ position:absolute; bottom:-8px; z-index:1; }
+
+  /* ===== TRUST STRIP ===== */
+  .trust{ background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:30px 0; }
+  .trust-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  .trust-item{ display:flex; align-items:center; gap:14px; }
+  .trust-item .ic-circ{ width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex:none; }
+  .trust-item h4{ font-family:'Poppins'; font-size:13.5px; font-weight:600; margin-bottom:2px; }
+  .trust-item p{ font-size:12.5px; color:var(--ink-soft); }
+
+  /* ===== SECTION HEAD ===== */
+  .section{ padding:96px 0; }
+  .section-head{ display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:48px; gap:30px; }
+  .section-head h2{ font-size:clamp(28px,3.2vw,38px); font-weight:800; margin-top:12px; letter-spacing:-0.01em; color:var(--ink); }
+  .section-head p{ color:var(--ink-soft); margin-top:8px; font-size:15px; max-width:420px; }
+
+  /* ===== PRODUCTS ===== */
+  .products{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .p-card{ background:#fff; border-radius:20px; overflow:hidden; box-shadow:var(--shadow-sm); transition:transform .35s ease, box-shadow .35s ease; }
+  .p-card:hover{ transform:translateY(-8px); box-shadow:var(--shadow); }
+  .p-media{ position:relative; height:250px; display:flex; align-items:flex-end; justify-content:center; overflow:hidden; padding-top:20px; }
+  .p-body{ padding:20px 20px 22px; }
+  .p-name{ font-family:'Poppins'; font-size:19px; font-weight:700; margin-bottom:6px; }
+  .p-desc{ font-size:12.5px; color:var(--ink-soft); line-height:1.6; margin-bottom:14px; }
+  .p-foot{ display:flex; justify-content:space-between; align-items:center; }
+  .p-price{ font-family:'Poppins'; font-size:15px; font-weight:700; }
+  .p-add{ width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#fff; transition:transform .25s; }
+  .p-add:hover{ transform:scale(1.1); }
+
+  /* ===== BENEFITS BAND ===== */
+  .benefits{ background:var(--grad-band); color:#fff; padding:80px 0; position:relative; }
+  .ben-top{ margin-bottom:50px; max-width:520px; }
+  .ben-top .eyebrow{ color:#FFF7DC; }
+  .ben-top h2{ font-size:clamp(28px,3vw,36px); font-weight:800; margin-top:14px; line-height:1.2; }
+  .ben-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:36px; }
+  .ben-item{ border-left:1px solid rgba(255,255,255,0.3); padding-left:22px; }
+  .ben-item .ic{ width:30px; height:30px; margin-bottom:16px; }
+  .ben-item h4{ font-family:'Poppins'; font-size:16.5px; font-weight:700; margin-bottom:8px; }
+  .ben-item p{ font-size:13px; line-height:1.7; color:rgba(255,255,255,0.85); }
+
+  /* ===== CRAFTED (dark plum) ===== */
+  .crafted{ background:var(--plum); color:#fff; padding:96px 0; position:relative; overflow:hidden; }
+  .crafted-glow{ position:absolute; left:-160px; top:-120px; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle, rgba(245,166,35,0.35), transparent 70%); filter:blur(10px); }
+  .crafted-grid{ display:grid; grid-template-columns:1fr 0.9fr; gap:60px; align-items:center; position:relative; }
+  .crafted .eyebrow{ color:var(--gold); }
+  .crafted h2{ font-family:'Poppins'; font-size:clamp(30px,3.4vw,42px); font-weight:800; margin:16px 0 18px; line-height:1.15; }
+  .crafted p{ color:rgba(255,255,255,0.78); font-size:15.5px; line-height:1.8; margin-bottom:30px; max-width:440px; }
+  .crafted-stats{ display:flex; gap:40px; margin-top:8px; margin-bottom:32px; }
+  .stat b{ display:block; font-family:'Poppins'; font-size:28px; font-weight:800; color:var(--gold); }
+  .stat span{ font-size:12px; color:rgba(255,255,255,0.7); }
+  .jar-wrap{ position:relative; height:420px; display:flex; align-items:center; justify-content:center; }
+
+  /* ===== NEWSLETTER ===== */
+  .news{ padding:90px 48px 90px; }
+  .news-inner{
+    background:linear-gradient(100deg, var(--green) 0%, var(--blue) 60%, var(--blue-dk) 100%);
+    border-radius:24px; padding:50px 60px; display:flex; align-items:center; justify-content:space-between; gap:40px; color:#fff; position:relative; overflow:hidden;
+  }
+  .news-blob{ position:absolute; right:-40px; top:-60px; width:220px; height:220px; border-radius:50%; background:rgba(255,255,255,0.12); }
+  .news h4{ font-family:'Poppins'; font-size:24px; font-weight:800; margin-bottom:6px; position:relative; }
+  .news p{ font-size:13.5px; color:rgba(255,255,255,0.85); position:relative; }
+  .news-form{ display:flex; gap:8px; position:relative; min-width:400px; }
+  .news-form input{ border:none; background:#fff; padding:15px 20px; font-size:13.5px; flex:1; border-radius:999px; font-family:'Inter'; }
+  .news-form input:focus{ outline:none; }
+  .news-form button{ border:none; background:var(--plum); color:#fff; padding:15px 26px; font-size:13.5px; font-weight:700; cursor:pointer; transition:background .3s; border-radius:999px; }
+  .news-form button:hover{ background:var(--plum-dk); }
+
+  /* ===== FOOTER ===== */
+  footer{ background:var(--plum-dk); color:rgba(255,255,255,0.82); padding:70px 0 0; }
+  .foot-grid{ display:grid; grid-template-columns:1.4fr repeat(4,1fr); gap:40px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.12); }
+  .foot-brand .logo-text{ color:#fff; }
+  .foot-brand p{ font-size:13px; line-height:1.8; color:rgba(255,255,255,0.6); margin:14px 0 18px; max-width:260px; }
+  .soc{ display:flex; gap:10px; }
+  .soc a{ width:34px; height:34px; border-radius:50%; border:1px solid rgba(255,255,255,0.25); display:flex; align-items:center; justify-content:center; transition:all .3s; }
+  .soc a:hover{ background:var(--gold); border-color:var(--gold); color:var(--plum-dk); }
+  .foot-col h5{ font-family:'Poppins'; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); margin-bottom:16px; font-weight:700; }
+  .foot-col a, .foot-col p{ display:block; font-size:13.5px; color:rgba(255,255,255,0.65); margin-bottom:11px; transition:color .25s; }
+  .foot-col a:hover{ color:#fff; }
+  .pay{ display:flex; gap:8px; margin-top:12px; }
+  .pay span{ font-size:10px; border:1px solid rgba(255,255,255,0.25); padding:4px 8px; border-radius:5px; letter-spacing:0.05em; font-weight:600; }
+  .foot-bottom{ padding:22px 0; text-align:center; font-size:12px; color:rgba(255,255,255,0.4); }
+
+  @media (max-width:1080px){
+    .wrap{ padding:0 28px; }
+    .nav-links{ display:none; }
+    .burger{ display:block; width:22px; height:16px; position:relative; cursor:pointer; }
+    .burger span{ position:absolute; left:0; right:0; height:2px; background:var(--ink); border-radius:2px; }
+    .burger span:nth-child(1){ top:0; } .burger span:nth-child(2){ top:7px; } .burger span:nth-child(3){ top:14px; }
+    .hero-grid{ grid-template-columns:1fr; padding-bottom:20px; }
+    .hero-art{ height:420px; }
+    .trust-grid{ grid-template-columns:repeat(2,1fr); gap:24px; }
+    .products{ grid-template-columns:repeat(2,1fr); }
+    .ben-grid{ grid-template-columns:repeat(2,1fr); gap:30px 22px; }
+    .crafted-grid{ grid-template-columns:1fr; gap:36px; }
+    .jar-wrap{ height:300px; order:-1; }
+    .news{ padding:70px 28px; }
+    .news-inner{ flex-direction:column; align-items:flex-start; padding:40px; }
+    .news-form{ min-width:100%; }
+    .foot-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:620px){
+    .wrap{ padding:0 20px; }
+    .hero{ padding:36px 0 0; }
+    .hero-cta{ flex-direction:column; }
+    .btn{ justify-content:center; }
+    .section{ padding:60px 0; }
+    .section-head{ flex-direction:column; align-items:flex-start; }
+    .products{ grid-template-columns:1fr; }
+    .ben-grid{ grid-template-columns:1fr; }
+    .foot-grid{ grid-template-columns:1fr; gap:30px; }
+    .news{ padding:50px 20px; }
+    .news-form{ flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<div class="top-shell">
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">
+        <svg class="logo-mark" viewBox="0 0 40 40" fill="none">
+          <path d="M20 8c5 5 8 10.5 8 15.5a8 8 0 1 1-16 0C12 18.5 15 13 20 8z" fill="var(--green)"/>
+          <path d="M20 8c5 5 8 10.5 8 15.5" stroke="#fff" stroke-width="1" fill="none" opacity="0.5"/>
+        </svg>
+        <div>
+          <span class="logo-text">VitaSip</span>
+          <span class="logo-sub">Fresh by Nature</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#" class="active">Home</a>
+        <a href="#juices">Our Juices</a>
+        <a href="#about">About Us</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#sustainability">Sustainability</a>
+        <a href="#shop">Shop</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-right">
+        <div class="icon-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-dot">2</span>
+        </div>
+        <a href="#shop" class="btn btn-primary">Order Now
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <div class="burger"><span></span><span></span><span></span></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">
+        <svg class="leaf" viewBox="0 0 24 24" fill="var(--pink)"><path d="M12 3c5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2-8 7-12z"/></svg>
+        100% Natural. 100% You.
+      </div>
+      <h1><span class="l1">Good Juice.</span><span class="l2">Good Life.</span></h1>
+      <p class="lede">We blend nature's finest fruits and ingredients to create juices that nourish your body and excite your taste buds.</p>
+      <div class="hero-cta">
+        <a href="#juices" class="btn btn-primary">Explore Juices
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#about" class="btn btn-outline">Learn More
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+      <div class="hero-note">
+        <span class="stars">★★★★★</span>
+        <span>4.9/5 from 2,300+ happy sippers</span>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="badge-circle">
+        <svg class="leafmark" viewBox="0 0 24 24" fill="var(--green)"><path d="M12 3c5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2-8 7-12z"/></svg>
+        <strong>No</strong>
+        Added Sugar<br>Preservatives<br>Artificials
+      </div>
+
+      <div class="bottles">
+        <div>
+          <svg width="130" height="30" viewBox="0 0 130 30" style="position:absolute; bottom:-10px; left:-10px; z-index:0;"><ellipse cx="65" cy="15" rx="60" ry="10" fill="#2E8B3F" opacity="0.14"/></svg>
+          <svg width="110" height="380" viewBox="0 0 108 380" fill="none" style="overflow:visible;">
+            <defs><linearGradient id="gGreen" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#7CC24A"/><stop offset="100%" stop-color="#2E8B3F"/></linearGradient></defs>
+            <rect x="30" y="34" width="48" height="18" rx="4" fill="#1B4D26"/>
+            <rect x="38" y="8" width="32" height="30" rx="6" fill="#1B4D26"/>
+            <path d="M22 60c0-8 6-14 14-14h36c8 0 14 6 14 14v276c0 12-10 22-22 22H44c-12 0-22-10-22-22V60z" fill="url(#gGreen)"/>
+            <path d="M30 70h18v256c0 8-6 14-14 14h-4V70z" fill="#fff" opacity="0.15"/>
+            <text x="54" y="160" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="13" font-weight="700">VitaSip</text>
+            <text x="54" y="180" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="15" font-weight="600">Green Glow</text>
+            <text x="54" y="198" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Inter" font-size="8">Apple · Cucumber</text>
+            <text x="54" y="210" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Inter" font-size="8">Celery · Kale · Lime</text>
+            <line x1="34" y1="222" x2="74" y2="222" stroke="#fff" stroke-width="0.75" opacity="0.5"/>
+            <text x="54" y="238" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" letter-spacing="1" font-weight="600">COLD PRESSED · 250ML</text>
+          </svg>
+        </div>
+        <div>
+          <svg width="140" height="30" viewBox="0 0 140 30" style="position:absolute; bottom:-10px; left:-10px; z-index:0;"><ellipse cx="70" cy="15" rx="65" ry="10" fill="#E08600" opacity="0.16"/></svg>
+          <svg width="122" height="416" viewBox="0 0 118 410" fill="none" style="overflow:visible;">
+            <defs><linearGradient id="gGold" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#FFC24D"/><stop offset="100%" stop-color="#E08600"/></linearGradient></defs>
+            <rect x="34" y="36" width="50" height="18" rx="4" fill="#7A4700"/>
+            <rect x="42" y="8" width="34" height="32" rx="6" fill="#7A4700"/>
+            <path d="M24 62c0-8 6-14 14-14h40c8 0 14 6 14 14v300c0 13-11 24-24 24H48c-13 0-24-11-24-24V62z" fill="url(#gGold)"/>
+            <path d="M32 74h22v284c0 8-6 15-15 15h-7V74z" fill="#fff" opacity="0.18"/>
+            <text x="59" y="172" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="14" font-weight="700">VitaSip</text>
+            <text x="59" y="194" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="13.5" font-weight="600">Citrus Sunshine</text>
+            <text x="59" y="214" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Inter" font-size="8.5">Orange · Pineapple</text>
+            <text x="59" y="226" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="Inter" font-size="8.5">Lemon · Ginger</text>
+            <line x1="39" y1="240" x2="79" y2="240" stroke="#fff" stroke-width="0.75" opacity="0.5"/>
+            <text x="59" y="257" text-anchor="middle" fill="#fff" font-family="Inter" font-size="8" letter-spacing="1" font-weight="600">COLD PRESSED · 250ML</text>
+          </svg>
+        </div>
+        <div>
+          <svg width="130" height="30" viewBox="0 0 130 30" style="position:absolute; bottom:-10px; left:-10px; z-index:0;"><ellipse cx="65" cy="15" rx="60" ry="10" fill="#9C1153" opacity="0.14"/></svg>
+          <svg width="110" height="380" viewBox="0 0 108 380" fill="none" style="overflow:visible;">
+            <defs><linearGradient id="gWine" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#E14A82"/><stop offset="100%" stop-color="#9C1153"/></linearGradient></defs>
+            <rect x="30" y="34" width="48" height="18" rx="4" fill="#5C0A34"/>
+            <rect x="38" y="8" width="32" height="30" rx="6" fill="#5C0A34"/>
+            <path d="M22 60c0-8 6-14 14-14h36c8 0 14 6 14 14v276c0 12-10 22-22 22H44c-12 0-22-10-22-22V60z" fill="url(#gWine)"/>
+            <path d="M64 70h14v256c0 8-6 14-14 14h-4V70z" fill="#fff" opacity="0.15"/>
+            <text x="54" y="160" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="13" font-weight="700">VitaSip</text>
+            <text x="54" y="180" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="15" font-weight="600">Berry Bliss</text>
+            <text x="54" y="198" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Inter" font-size="8">Strawberry · Blueberry</text>
+            <text x="54" y="210" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-family="Inter" font-size="8">Raspberry · Beetroot</text>
+            <line x1="34" y1="222" x2="74" y2="222" stroke="#fff" stroke-width="0.75" opacity="0.5"/>
+            <text x="54" y="238" text-anchor="middle" fill="#fff" font-family="Inter" font-size="7.5" letter-spacing="1" font-weight="600">COLD PRESSED · 250ML</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse"></div>
+    <svg class="scroll-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Scroll
+  </div>
+</section>
+</div>
+
+<!-- ================= TRUST STRIP ================= -->
+<section class="trust">
+  <div class="wrap trust-grid reveal-stagger">
+    <div class="trust-item">
+      <div class="ic-circ" style="background:var(--green);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 3c5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2-8 7-12z"/></svg></div>
+      <div><h4>100% Natural</h4><p>Made with real fruits &amp; ingredients.</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="ic-circ" style="background:var(--gold);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c4 5 7 9.5 7 13.5A7 7 0 1 1 5 15.5C5 11.5 8 7 12 2z"/></svg></div>
+      <div><h4>Cold Pressed</h4><p>Retains more nutrients and flavor.</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="ic-circ" style="background:var(--blue);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 21s-7-4.5-9.5-9C1 8 2 4 6 3.5c2-.3 4 .7 6 3 2-2.3 4-3.3 6-3C22 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg></div>
+      <div><h4>Healthy &amp; Delicious</h4><p>Nourishing your body, never compromising taste.</p></div>
+    </div>
+    <div class="trust-item">
+      <div class="ic-circ" style="background:var(--pink);"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M9 9l3-6 3 6 6 1-4.5 4.5L17.5 21 12 18l-5.5 3 1-6.5L3 10z"/></svg></div>
+      <div><h4>Sustainable</h4><p>Eco-friendly bottles &amp; responsible sourcing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRODUCTS ================= -->
+<section class="section" id="juices">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="eyebrow"><svg class="leaf" viewBox="0 0 24 24" fill="var(--green)"><path d="M12 3c5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2-8 7-12z"/></svg>Explore Our Range</div>
+        <h2>A juice for every you</h2>
+        <p>Fresh blends. Real benefits.</p>
+      </div>
+      <a href="#shop" class="btn btn-outline">View All Juices
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+
+    <div class="products reveal-stagger">
+      <div class="p-card">
+        <div class="p-media" style="background:linear-gradient(160deg,#7CC24A,#2E8B3F);">
+          <svg width="150" height="70" viewBox="0 0 150 70" style="position:absolute; bottom:0; left:0;"><ellipse cx="30" cy="60" rx="26" ry="10" fill="#8FC85A" opacity="0.6"/><ellipse cx="120" cy="62" rx="22" ry="8" fill="#5CA038" opacity="0.6"/></svg>
+          <svg width="72" height="180" viewBox="0 0 108 280" fill="none">
+            <rect x="30" y="24" width="48" height="16" rx="4" fill="#1B4D26"/>
+            <path d="M22 46c0-7 6-12 14-12h36c8 0 14 5 14 12v190c0 12-10 22-22 22H44c-12 0-22-10-22-22V46z" fill="#3FA34D"/>
+            <text x="54" y="130" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="12" font-weight="700">VitaSip</text>
+            <line x1="38" y1="140" x2="70" y2="140" stroke="#fff" stroke-width="0.75" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div class="p-name">Green Glow</div>
+          <div class="p-desc">Detox. Refresh. Energize.</div>
+          <div class="p-foot"><span class="p-price">₦3,500</span><div class="p-add" style="background:var(--green);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-media" style="background:linear-gradient(160deg,#FFC24D,#E08600);">
+          <svg width="150" height="70" viewBox="0 0 150 70" style="position:absolute; bottom:0; left:0;"><ellipse cx="30" cy="60" rx="26" ry="10" fill="#FFD97A" opacity="0.6"/><ellipse cx="120" cy="62" rx="22" ry="8" fill="#D97400" opacity="0.6"/></svg>
+          <svg width="72" height="180" viewBox="0 0 108 280" fill="none">
+            <rect x="30" y="24" width="48" height="16" rx="4" fill="#7A4700"/>
+            <path d="M22 46c0-7 6-12 14-12h36c8 0 14 5 14 12v190c0 12-10 22-22 22H44c-12 0-22-10-22-22V46z" fill="#F5A623"/>
+            <text x="54" y="130" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="12" font-weight="700">VitaSip</text>
+            <line x1="38" y1="140" x2="70" y2="140" stroke="#fff" stroke-width="0.75" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div class="p-name">Citrus Sunshine</div>
+          <div class="p-desc">Brighten. Boost. Shine.</div>
+          <div class="p-foot"><span class="p-price">₦3,500</span><div class="p-add" style="background:var(--gold);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-media" style="background:linear-gradient(160deg,#5FD3E8,#0E93B5);">
+          <svg width="150" height="70" viewBox="0 0 150 70" style="position:absolute; bottom:0; left:0;"><ellipse cx="30" cy="60" rx="26" ry="10" fill="#8FE4F0" opacity="0.6"/><ellipse cx="120" cy="62" rx="22" ry="8" fill="#0B7A96" opacity="0.6"/></svg>
+          <svg width="72" height="180" viewBox="0 0 108 280" fill="none">
+            <rect x="30" y="24" width="48" height="16" rx="4" fill="#065A6F"/>
+            <path d="M22 46c0-7 6-12 14-12h36c8 0 14 5 14 12v190c0 12-10 22-22 22H44c-12 0-22-10-22-22V46z" fill="#29B6D8"/>
+            <text x="54" y="130" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="12" font-weight="700">VitaSip</text>
+            <line x1="38" y1="140" x2="70" y2="140" stroke="#fff" stroke-width="0.75" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div class="p-name">Tropical Wave</div>
+          <div class="p-desc">Hydrate. Refresh. Repeat.</div>
+          <div class="p-foot"><span class="p-price">₦3,800</span><div class="p-add" style="background:var(--blue);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></div></div>
+        </div>
+      </div>
+
+      <div class="p-card">
+        <div class="p-media" style="background:linear-gradient(160deg,#E14A82,#9C1153);">
+          <svg width="150" height="70" viewBox="0 0 150 70" style="position:absolute; bottom:0; left:0;"><ellipse cx="30" cy="60" rx="26" ry="10" fill="#F080AC" opacity="0.6"/><ellipse cx="120" cy="62" rx="22" ry="8" fill="#7A0D40" opacity="0.6"/></svg>
+          <svg width="72" height="180" viewBox="0 0 108 280" fill="none">
+            <rect x="30" y="24" width="48" height="16" rx="4" fill="#5C0A34"/>
+            <path d="M22 46c0-7 6-12 14-12h36c8 0 14 5 14 12v190c0 12-10 22-22 22H44c-12 0-22-10-22-22V46z" fill="#D81B60"/>
+            <text x="54" y="130" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="12" font-weight="700">VitaSip</text>
+            <line x1="38" y1="140" x2="70" y2="140" stroke="#fff" stroke-width="0.75" opacity="0.6"/>
+          </svg>
+        </div>
+        <div class="p-body">
+          <div class="p-name">Berry Bliss</div>
+          <div class="p-desc">Antioxidant rich. Naturally sweet.</div>
+          <div class="p-foot"><span class="p-price">₦3,800</span><div class="p-add" style="background:var(--pink);"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFITS BAND ================= -->
+<section class="benefits" id="benefits">
+  <div class="wrap">
+    <div class="ben-top reveal">
+      <div class="eyebrow"><svg class="leaf" viewBox="0 0 24 24" fill="#FFF7DC"><path d="M12 3c5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2-8 7-12z"/></svg>The VitaSip Benefits</div>
+      <h2>Good for you. Good for life.</h2>
+    </div>
+    <div class="ben-grid reveal-stagger">
+      <div class="ben-item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 3l7 3v6c0 5-3 8-7 9-4-1-7-4-7-9V6l7-3z"/></svg>
+        <h4>Strengthens Immunity</h4>
+        <p>Packed with vitamins and antioxidants to keep you strong every day.</p>
+      </div>
+      <div class="ben-item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+        <h4>Boosts Energy</h4>
+        <p>Natural nutrients that fuel your body and mind, the healthy way.</p>
+      </div>
+      <div class="ben-item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M6 12c3-4 3-8 0-10 6 1 10 6 10 12a8 8 0 0 1-16 0c0-2 1-4 2-5"/></svg>
+        <h4>Aids Digestion</h4>
+        <p>Fiber-rich ingredients that support gut health and digestion.</p>
+      </div>
+      <div class="ben-item">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><path d="M12 21s-7-4.5-9.5-9C1 8 2 4 6 3.5c2-.3 4 .7 6 3 2-2.3 4-3.3 6-3C22 4 23 8 21.5 12 19 16.5 12 21 12 21z"/></svg>
+        <h4>Supports Heart Health</h4>
+        <p>Helps maintain healthy blood pressure and promotes a strong heart.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CRAFTED (dark plum) ================= -->
+<section class="crafted" id="about">
+  <div class="crafted-glow"></div>
+  <div class="wrap crafted-grid reveal">
+    <div>
+      <div class="eyebrow">
+        <svg class="leaf" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 3c5 4 7 8 7 12a7 7 0 1 1-14 0c0-4 2-8 7-12z"/></svg>
+        Small Batches. Big Flavor.
+      </div>
+      <h2>Freshly crafted.<br>Lovingly made.</h2>
+      <p>Every bottle begins before sunrise — fruit sourced from growers we know by name, pressed within hours, always made with care.</p>
+      <div class="crafted-stats">
+        <div class="stat"><b>48 hrs</b><span>Farm to bottle</span></div>
+        <div class="stat"><b>0g</b><span>Added sugar</span></div>
+        <div class="stat"><b>120+</b><span>Local growers</span></div>
+      </div>
+      <a href="#shop" class="btn btn-gold">Order Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+    <div class="jar-wrap">
+      <svg width="240" height="320" viewBox="0 0 260 340" fill="none">
+        <defs><linearGradient id="jarG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E14A82"/><stop offset="100%" stop-color="#9C1153"/></linearGradient></defs>
+        <ellipse cx="130" cy="300" rx="60" ry="14" fill="#000" opacity="0.15"/>
+        <rect x="60" y="40" width="140" height="24" rx="6" fill="#5C0A34"/>
+        <path d="M50 70c0-10 8-18 18-18h124c10 0 18 8 18 18v190c0 22-18 40-40 40H90c-22 0-40-18-40-40V70z" fill="url(#jarG)"/>
+        <path d="M64 84h26v190c0 12-9 22-22 22h-4V84z" fill="#fff" opacity="0.15"/>
+        <text x="130" y="180" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="19" font-weight="700">VitaSip</text>
+        <text x="130" y="204" text-anchor="middle" fill="#fff" font-family="Poppins" font-size="15" font-weight="600">Berry Bliss</text>
+        <line x1="95" y1="216" x2="165" y2="216" stroke="#fff" stroke-width="0.75" opacity="0.5"/>
+        <text x="130" y="234" text-anchor="middle" fill="#fff" font-family="Inter" font-size="9" letter-spacing="1.5" font-weight="600">SMALL BATCH RESERVE</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section class="news" id="sustainability">
+  <div class="news-inner reveal">
+    <div class="news-blob"></div>
+    <div>
+      <h4>Stay fresh. Stay inspired.</h4>
+      <p>Subscribe to get exclusive offers, healthy tips, and new juice drops.</p>
+    </div>
+    <form class="news-form" onsubmit="return false;">
+      <input type="email" placeholder="Enter your email" required>
+      <button type="submit">Subscribe →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <svg class="logo-mark" viewBox="0 0 40 40" fill="none"><path d="M20 8c5 5 8 10.5 8 15.5a8 8 0 1 1-16 0C12 18.5 15 13 20 8z" fill="#fff"/></svg>
+          <span class="logo-text">VitaSip</span>
+        </div>
+        <p>We believe in the power of nature to nourish, heal, and transform lives — one honest bottle at a time.</p>
+        <div class="soc">
+          <a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor"/></svg></a>
+          <a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 8h2V4h-3a4 4 0 0 0-4 4v3H7v4h3v9h4v-9h3l1-4h-4V8a1 1 0 0 1 1-1z"/></svg></a>
+          <a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM16 3h-2a6 6 0 0 0-6 6v2M18 6h.01"/></svg></a>
+          <a href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M23 7l-6.5 5L23 17V7z"/><rect x="1" y="5" width="16" height="14" rx="2"/></svg></a>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Quick Links</h5>
+        <a href="#">Home</a><a href="#juices">Our Juices</a><a href="#about">About Us</a><a href="#benefits">Benefits</a><a href="#shop">Shop</a><a href="#contact">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h5>Customer Care</h5>
+        <a href="#">FAQ's</a><a href="#">Shipping &amp; Delivery</a><a href="#">Returns</a><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="#">Our Story</a><a href="#">Sustainability</a><a href="#">Blog</a><a href="#">Careers</a>
+      </div>
+      <div class="foot-col">
+        <h5>Contact Us</h5>
+        <p>+234 901 234 5678</p>
+        <p>hello@vitasip.com</p>
+        <p>Lagos, Nigeria</p>
+        <div class="pay"><span>VISA</span><span>MC</span><span>Verve</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 VitaSip. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal, .reveal-stagger');
+    if(!('IntersectionObserver' in window) || !els.length){
+      els.forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    els.forEach(function(el){ io.observe(el); });
+  })();
+</script>
+</body>
+</html>
